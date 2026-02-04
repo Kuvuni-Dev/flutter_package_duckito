@@ -1,7 +1,4 @@
-import 'package:flutter_test/flutter_test.dart';
-
-import 'package:flutter_package_duckito/flutter_package_duckito.dart';
-
 void main() {
-
+  // Pruebas para el paquete flutter_package_duckito
+  // Agrega tus pruebas aquí
 }

@@ -11,7 +11,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Duckito Demo',
+      title: 'Duckito Widgets Demo',
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
@@ -30,13 +30,12 @@ class DuckitoDemoPage extends StatefulWidget {
 
 class _DuckitoDemoPageState extends State<DuckitoDemoPage> {
   bool _isLoading = false;
-  int _selectedIndex = 0;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Duckito Widgets Demo'),
+        title: const Text('🦆 Duckito Widgets Demo'),
         centerTitle: true,
         elevation: 0,
       ),
@@ -46,27 +45,33 @@ class _DuckitoDemoPageState extends State<DuckitoDemoPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Demostración de CustomButton
-              _buildSectionTitle('CustomButton'),
+              // ======================================================================
+              // FEEDBACK WIDGETS - Widgets de interacción con usuario
+              // ======================================================================
+
+              // Demostración de DuckButton (antes CustomButton)
+              _buildSectionTitle('🔘 DuckButton (Feedback Widgets)'),
+              _buildSubtitle('Botón con animación de escala'),
               const SizedBox(height: 12),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  CustomButton(
+                  // Usando el nuevo nombre: DuckButton
+                  DuckButton(
                     label: 'Azul',
                     onPressed: () {
                       _showSnackBar('¡Botón azul presionado!');
                     },
                     backgroundColor: Colors.blue,
                   ),
-                  CustomButton(
+                  DuckButton(
                     label: 'Verde',
                     onPressed: () {
                       _showSnackBar('¡Botón verde presionado!');
                     },
                     backgroundColor: Colors.green,
                   ),
-                  CustomButton(
+                  DuckButton(
                     label: 'Rosa',
                     onPressed: () {
                       _showSnackBar('¡Botón rosa presionado!');
@@ -75,10 +80,19 @@ class _DuckitoDemoPageState extends State<DuckitoDemoPage> {
                   ),
                 ],
               ),
+              const SizedBox(height: 12),
+              _buildNote(
+                'Nota: CustomButton sigue siendo un alias de DuckButton para compatibilidad.',
+              ),
               const SizedBox(height: 32),
 
+              // ======================================================================
+              // DISPLAY WIDGETS - Widgets para mostrar contenido
+              // ======================================================================
+
               // Demostración de GradientCard
-              _buildSectionTitle('GradientCard'),
+              _buildSectionTitle('🎨 GradientCard (Display Widgets)'),
+              _buildSubtitle('Tarjeta con gradiente personalizable'),
               const SizedBox(height: 12),
               GradientCard(
                 colors: [Colors.purple, Colors.pink],
@@ -119,8 +133,13 @@ class _DuckitoDemoPageState extends State<DuckitoDemoPage> {
               ),
               const SizedBox(height: 32),
 
+              // ======================================================================
+              // FEEDBACK WIDGETS - LoadingSpinner
+              // ======================================================================
+
               // Demostración de LoadingSpinner
-              _buildSectionTitle('LoadingSpinner'),
+              _buildSectionTitle('⏳ LoadingSpinner (Feedback Widgets)'),
+              _buildSubtitle('Indicador de carga con animación'),
               const SizedBox(height: 12),
               if (_isLoading)
                 Center(
@@ -136,15 +155,20 @@ class _DuckitoDemoPageState extends State<DuckitoDemoPage> {
                   ),
                 )
               else
-                CustomButton(
+                DuckButton(
                   label: 'Simular Carga',
                   onPressed: _simulateLoading,
                   backgroundColor: Colors.blue,
                 ),
               const SizedBox(height: 32),
 
+              // ======================================================================
+              // ANIMATION WIDGETS - AnimatedListItem
+              // ======================================================================
+
               // Demostración de AnimatedListItem
-              _buildSectionTitle('AnimatedListItem'),
+              _buildSectionTitle('✨ AnimatedListItem (Animation Widgets)'),
+              _buildSubtitle('Items de lista con animación de entrada'),
               const SizedBox(height: 12),
               AnimatedListItem(
                 child: ListTile(
@@ -181,6 +205,14 @@ class _DuckitoDemoPageState extends State<DuckitoDemoPage> {
                 ),
               ),
               const SizedBox(height: 32),
+
+              // ======================================================================
+              // INFORMACIÓN DE LA ESTRUCTURA
+              // ======================================================================
+
+              _buildSectionTitle('🗂️ Estructura del Paquete'),
+              _buildStructureInfo(),
+              const SizedBox(height: 32),
             ],
           ),
         ),
@@ -199,11 +231,60 @@ class _DuckitoDemoPageState extends State<DuckitoDemoPage> {
     );
   }
 
+  Widget _buildSubtitle(String subtitle) {
+    return Text(
+      subtitle,
+      style: const TextStyle(
+        fontSize: 14,
+        color: Colors.black54,
+        fontStyle: FontStyle.italic,
+      ),
+    );
+  }
+
+  Widget _buildNote(String note) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.blue.shade50,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: Colors.blue.shade200),
+      ),
+      child: Text(
+        note,
+        style: const TextStyle(
+          fontSize: 12,
+          color: Colors.blue,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildStructureInfo() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildNote(
+          'El paquete Duckito está organizado en 13 categorías:\n\n'
+          '✅ basic/ - Widgets fundamentales\n'
+          '✅ displays/ - Mostrar contenido\n'
+          '✅ feedback/ - Interacción con usuario\n'
+          '✅ animations/ - Con animaciones\n'
+          '✅ inputs/ - Entrada de datos\n'
+          '✅ navigation/ - Navegación\n'
+          '+ 7 categorías más (vacías, listas para expandir)\n\n'
+          'Total: 4 widgets disponibles, capacidad para 50+',
+        ),
+      ],
+    );
+  }
+
   void _showSnackBar(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
         duration: const Duration(seconds: 2),
+        behavior: SnackBarBehavior.floating,
       ),
     );
   }

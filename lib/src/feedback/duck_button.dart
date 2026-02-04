@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 /// Un botón personalizado con animación y estilos modernos
-class CustomButton extends StatefulWidget {
+class DuckButton extends StatefulWidget {
   final String label;
   final VoidCallback onPressed;
   final Color backgroundColor;
@@ -9,7 +9,7 @@ class CustomButton extends StatefulWidget {
   final double borderRadius;
   final double padding;
 
-  const CustomButton({
+  const DuckButton({
     Key? key,
     required this.label,
     required this.onPressed,
@@ -20,10 +20,10 @@ class CustomButton extends StatefulWidget {
   }) : super(key: key);
 
   @override
-  State<CustomButton> createState() => _CustomButtonState();
+  State<DuckButton> createState() => _DuckButtonState();
 }
 
-class _CustomButtonState extends State<CustomButton>
+class _DuckButtonState extends State<DuckButton>
     with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
   late Animation<double> _scaleAnimation;
