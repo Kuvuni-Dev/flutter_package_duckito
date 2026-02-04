@@ -19,7 +19,7 @@ Añade a tu `pubspec.yaml`:
 dependencies:
   flutter_package_duckito:
     git:
-      url: https://github.com/tuusuario/flutter_package_duckito.git
+      url: https://github.com/Kuvuni-Dev/flutter_package_duckito.git
       ref: main
 ```
 
@@ -215,7 +215,7 @@ Este proyecto está bajo la licencia MIT. Ver el archivo [LICENSE](LICENSE) para
 
 ## Autor
 
-Creado como material educativo para el Curso de Flutter.
+Creado como material educativo para el Curso de Flutter por Julián González.
 
 ---
 
