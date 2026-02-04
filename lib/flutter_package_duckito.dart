@@ -1,5 +1,7 @@
-/// A Calculator.
-class Calculator {
-  /// Returns [value] plus 1.
-  int addOne(int value) => value + 1;
-}
+library flutter_package_duckito;
+
+// Exportar todos los widgets disponibles
+export 'src/custom_button.dart';
+export 'src/gradient_card.dart';
+export 'src/loading_spinner.dart';
+export 'src/animated_list_item.dart';

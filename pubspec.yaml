@@ -1,7 +1,9 @@
 name: flutter_package_duckito
-description: "A new Flutter package project."
+description: "Un paquete de Flutter con ejemplos de widgets personalizados para educación. Incluye CustomButton, GradientCard, LoadingSpinner y AnimatedListItem con animaciones modernas."
 version: 0.0.1
-homepage:
+homepage: https://github.com/tuusuario/flutter_package_duckito
+repository: https://github.com/tuusuario/flutter_package_duckito
+bugtracker: https://github.com/tuusuario/flutter_package_duckito/issues
 
 environment:
   sdk: ^3.10.7
